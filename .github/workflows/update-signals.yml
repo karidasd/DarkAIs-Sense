@@ -1,6 +1,12 @@
 name: Update DarkAIs-Sense Signals
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "pipeline/**"
+      - ".github/workflows/update-signals.yml"
   schedule:
     # Daily Mon-Fri at 21:15 UTC (after US & ATHEX market close)
     - cron: "15 21 * * 1-5"
@@ -43,6 +49,8 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ github.event.inputs.mode }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            MODE="full"
           elif [ "${{ github.event.schedule }}" = "0 18 * * 0" ]; then
             MODE="weekly"
           else

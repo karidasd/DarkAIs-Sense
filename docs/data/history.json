@@ -6,6 +6,13 @@
       "regime": "Risk-On",
       "assets": 36,
       "provider": "none"
+    },
+    {
+      "date": "2026-12-18",
+      "mode": "full",
+      "regime": "Risk-Off",
+      "assets": 34,
+      "provider": "none"
     }
   ]
 }

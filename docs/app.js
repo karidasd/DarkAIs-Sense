@@ -171,15 +171,33 @@ function renderOverview() {
   document.getElementById('meta-count').textContent = stocks.length;
   document.getElementById('meta-engine').textContent = DATA.mode === 'seed' ? 'Seed Preview (Run Actions for live data)' : (DATA.llm_provider === 'none' ? 'Quant Heuristic (Add API key for LLM)' : `${DATA.llm_provider} (${DATA.llm_model})`);
 
-  // Featured signal in hero pipeline box
+  // Featured signal in hero overlay + animated flow diagram
   const top = stocks[0];
   if (top) {
     document.getElementById('feat-ticker').textContent = `${top.ticker} · ${top.name}`;
     const sc = document.getElementById('feat-score');
     sc.textContent = `${top.score >= 0 ? '+' : ''}${top.score.toFixed(1)} / 10`;
     sc.className = `alpha-score ${scoreClass(top.score)}`;
-    document.getElementById('feat-label').textContent = isEl ? top.signal_el : top.signal_en;
+    document.getElementById('feat-label').textContent = `${isEl ? top.signal_el : top.signal_en} · ${isEl ? 'Κλικ για ανάλυση →' : 'Click to inspect →'}`;
     document.getElementById('featured-signal-box').onclick = () => openStock(top.ticker);
+
+    const ft = document.getElementById('flow-ticker');
+    if (ft) {
+      ft.textContent = `${top.ticker} · ${top.name}`;
+      const fsc = document.getElementById('flow-score');
+      fsc.textContent = `${top.score >= 0 ? '+' : ''}${top.score.toFixed(1)} / 10`;
+      fsc.className = `alpha-score ${scoreClass(top.score)}`;
+      document.getElementById('flow-sig').textContent = isEl ? top.signal_el : top.signal_en;
+      const rat = isEl ? top.rationale_el : top.rationale_en;
+      document.getElementById('flow-rat').textContent = rat.length > 125 ? `${rat.slice(0, 125)}…` : rat;
+      document.getElementById('flow-output-box').onclick = () => openStock(top.ticker);
+
+      const sFmt = (v) => (v == null ? '—' : `${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}`);
+      document.getElementById('fl-news').textContent = `Sentiment ${sFmt(top.agents?.news?.sentiment)}`;
+      document.getElementById('fl-fund').textContent = `Sentiment ${sFmt(top.agents?.fundamentals?.sentiment)}`;
+      document.getElementById('fl-price').textContent = `Sentiment ${sFmt(top.agents?.price?.sentiment)}`;
+      document.getElementById('fl-macro').textContent = `Regime: ${DATA.macro?.regime || 'Neutral'}`;
+    }
   }
   document.getElementById('pipe-regime-tag').textContent = `${DATA.macro?.regime || 'Neutral'} Regime`;
 
@@ -415,6 +433,15 @@ function showAgentTab(ticker, key, btn) {
     <p style="margin:0;">${esc(isEl ? ag.summary_el : ag.summary_en)}</p>
     <div style="margin-top:8px;font-size:0.72rem;color:var(--muted);">Source: <strong>${esc(ag.source || 'quant-heuristic')}</strong></div>
   `;
+}
+
+function openFeaturedAgent(agentKey) {
+  const top = (DATA?.stocks || [])[0];
+  if (!top) return;
+  openStock(top.ticker);
+  const idxMap = { news: 0, fundamentals: 1, price: 2, macro: 3 };
+  const btn = document.querySelectorAll('#modal-content .agent-tab')[idxMap[agentKey] || 0];
+  showAgentTab(top.ticker, agentKey, btn);
 }
 
 function closeModal() {

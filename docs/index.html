@@ -119,30 +119,120 @@
         <div class="hero-visual">
           <img src="sense-hero.jpg" alt="DarkAIs-Sense multi-agent neural signal architecture" loading="eager"/>
           <div class="hero-visual-overlay">
-            <span class="hero-visual-caption">DarkAIs-Sense • 4-Agent Engine</span>
-            <span class="mkt-tag" id="pipe-regime-tag" style="background:rgba(15,23,48,0.8);color:#e2e8f0;border:1px solid rgba(129,140,248,0.4);">Batch Automated</span>
-          </div>
-          <div class="pipeline-card">
-            <div class="pipeline-grid">
-              <div class="agent-stack">
-                <div class="agent-node"><div class="agent-ic">📰</div><div><strong>News Agent</strong><small>Daily headlines &amp; sentiment</small></div></div>
-                <div class="agent-node"><div class="agent-ic">📑</div><div><strong>Fundamentals Agent</strong><small>Quarterly ratios &amp; metrics</small></div></div>
-                <div class="agent-node"><div class="agent-ic">📈</div><div><strong>Price Dynamics</strong><small>Daily Sharpe, RSI, SMA</small></div></div>
-                <div class="agent-node"><div class="agent-ic">🌍</div><div><strong>Macro Agent</strong><small>VIX, DXY, US10Y, Fed/ECB</small></div></div>
+            <div class="hero-visual-caption">
+              <span>DarkAIs-Sense • Multi-Agent Engine</span>
+              <span class="mkt-tag" id="pipe-regime-tag" style="background:rgba(15,23,48,0.85);color:#e2e8f0;border:1px solid rgba(129,140,248,0.45);">Batch Automated</span>
+            </div>
+            <div class="hero-feat-bar" id="featured-signal-box">
+              <div>
+                <div style="font-size:0.68rem;color:#a5b4fc;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;">Top Alpha Signal</div>
+                <strong id="feat-ticker" style="color:#fff;font-size:0.95rem;">—</strong>
+                <div id="feat-label" style="font-size:0.74rem;color:#94a3b8;">Click to inspect →</div>
               </div>
-              <div class="pipe-arrows">⟶</div>
-              <div class="engine-box" id="featured-signal-box" style="cursor:pointer;">
-                <div class="tag">Top Sense Signal</div>
-                <h4 id="feat-ticker">—</h4>
-                <div class="alpha-score" id="feat-score">—</div>
-                <p id="feat-label">Composite Alpha Signal</p>
-                <p style="margin-top:8px;color:#818cf8;font-weight:700;">Click to inspect →</p>
-              </div>
+              <span class="alpha-score" id="feat-score">—</span>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Animated Multi-Agent Pipeline (MarketSenseAI-inspired) -->
+    <div class="flow-card">
+      <div class="flow-layout">
+        <div class="flow-agents">
+          <div class="flow-row ag-blue" onclick="openFeaturedAgent('news')" title="Inspect News Agent">
+            <div class="src-cluster">
+              <div class="src-dot"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+              <div class="src-dot"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            </div>
+            <div class="src-line"></div>
+            <div class="ag-badge"><svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg></div>
+            <div class="flow-label"><strong>News Agent</strong><small id="fl-news">Daily headlines</small></div>
+          </div>
+
+          <div class="flow-row ag-green" onclick="openFeaturedAgent('fundamentals')" title="Inspect Fundamentals Agent">
+            <div class="src-cluster">
+              <div class="src-dot"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
+              <div class="src-dot"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+              <div class="src-dot"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
+            </div>
+            <div class="src-line"></div>
+            <div class="ag-badge"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M12 18v-4"/><path d="M8 18v-2"/><path d="M16 18v-6"/></svg></div>
+            <div class="flow-label"><strong>Fundamentals Agent</strong><small id="fl-fund">Quarterly ratios</small></div>
+          </div>
+
+          <div class="flow-row ag-purple" onclick="openFeaturedAgent('price')" title="Inspect Price Dynamics Agent">
+            <div class="src-cluster">
+              <div class="src-dot"><svg viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/></svg></div>
+              <div class="src-dot"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg></div>
+              <div class="src-dot"><svg viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/></svg></div>
+            </div>
+            <div class="src-line"></div>
+            <div class="ag-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="m7 12 3-3 2.5 2.5L17 7"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+            <div class="flow-label"><strong>Price Dynamics Agent</strong><small id="fl-price">Daily quant metrics</small></div>
+          </div>
+
+          <div class="flow-row ag-amber" onclick="openFeaturedAgent('macro')" title="Inspect Macro Agent">
+            <div class="src-cluster">
+              <div class="src-dot"><svg viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20z"/></svg></div>
+              <div class="src-dot"><svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/></svg></div>
+              <div class="src-dot"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+            </div>
+            <div class="src-line"></div>
+            <div class="ag-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="flow-label"><strong>Macro Agent</strong><small id="fl-macro">Fed, ECB, VIX, DXY</small></div>
+          </div>
+        </div>
+
+        <div class="flow-svg-wrap" aria-hidden="true">
+          <svg class="flow-svg" viewBox="0 0 420 330" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <radialGradient id="orbBg" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#1e295b" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#090d1e" stop-opacity="0.98"/>
+              </radialGradient>
+            </defs>
+
+            <!-- 4 Smooth Bezier paths into central engine and out right -->
+            <path id="p-news" d="M 0 38 C 120 38, 150 155, 210 165 C 280 170, 340 165, 420 165" fill="none" stroke="#3b82f6" stroke-opacity="0.32" stroke-width="1.5"/>
+            <path id="p-fund" d="M 0 122 C 120 122, 150 160, 210 165 C 280 166, 340 165, 420 165" fill="none" stroke="#10b981" stroke-opacity="0.32" stroke-width="1.5"/>
+            <path id="p-price" d="M 0 208 C 120 208, 150 170, 210 165 C 280 164, 340 165, 420 165" fill="none" stroke="#8b5cf6" stroke-opacity="0.32" stroke-width="1.5"/>
+            <path id="p-macro" d="M 0 292 C 120 292, 150 175, 210 165 C 280 160, 340 165, 420 165" fill="none" stroke="#f59e0b" stroke-opacity="0.32" stroke-width="1.5"/>
+
+            <!-- Animated traveling signal dots -->
+            <circle r="4" fill="#3b82f6" filter="url(#glow)"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#p-news"/></animateMotion></circle>
+            <circle r="4.5" fill="#10b981" filter="url(#glow)"><animateMotion dur="3.9s" begin="0.8s" repeatCount="indefinite"><mpath href="#p-fund"/></animateMotion></circle>
+            <circle r="4" fill="#8b5cf6" filter="url(#glow)"><animateMotion dur="3.6s" begin="1.5s" repeatCount="indefinite"><mpath href="#p-price"/></animateMotion></circle>
+            <circle r="4" fill="#f59e0b" filter="url(#glow)"><animateMotion dur="4.2s" begin="2.1s" repeatCount="indefinite"><mpath href="#p-macro"/></animateMotion></circle>
+
+            <!-- Concentric Engine Rings -->
+            <circle cx="210" cy="165" r="88" fill="none" stroke="#6366f1" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6" class="ring-spin"/>
+            <circle cx="210" cy="165" r="64" fill="url(#orbBg)" stroke="#6366f1" stroke-opacity="0.48" stroke-width="1.5"/>
+            <circle cx="210" cy="165" r="48" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1"/>
+
+            <!-- CPU / Chip Icon -->
+            <g transform="translate(182, 137)" stroke="#818cf8" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+              <rect x="10" y="10" width="36" height="36" rx="6"/>
+              <rect x="19" y="19" width="18" height="18" rx="3" fill="rgba(99,102,241,0.18)"/>
+              <line x1="20" y1="2" x2="20" y2="10"/><line x1="28" y1="2" x2="28" y2="10"/><line x1="36" y1="2" x2="36" y2="10"/>
+              <line x1="20" y1="46" x2="20" y2="54"/><line x1="28" y1="46" x2="28" y2="54"/><line x1="36" y1="46" x2="36" y2="54"/>
+              <line x1="2" y1="20" x2="10" y2="20"/><line x1="2" y1="28" x2="10" y2="28"/><line x1="2" y1="36" x2="10" y2="36"/>
+              <line x1="46" y1="20" x2="54" y2="20"/><line x1="46" y1="28" x2="54" y2="28"/><line x1="46" y1="36" x2="54" y2="36"/>
+            </g>
+          </svg>
+          <div class="engine-pill-label">DarkAIs-Sense Engine</div>
+        </div>
+
+        <div class="flow-output" id="flow-output-box">
+          <div class="out-kicker">Alpha Signal • Live</div>
+          <h4 id="flow-ticker">—</h4>
+          <span class="alpha-score" id="flow-score">—</span>
+          <div id="flow-sig" style="font-size:0.78rem;color:#cbd5e1;font-weight:700;margin-top:6px;">—</div>
+          <p id="flow-rat">Click any agent row or this card to inspect the full 4-agent breakdown.</p>
+        </div>
+      </div>
+    </div>
 
     <!-- KPI Row -->
     <div class="grid-4" id="kpi-row"></div>

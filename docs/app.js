@@ -99,8 +99,44 @@ async function init() {
     return;
   }
 
+  if (DATA.mode === 'seed') {
+    const sb = document.getElementById('seed-banner');
+    if (sb) sb.classList.add('show');
+  }
+
   populateSectorFilter();
   renderAll();
+}
+
+/* ---------- Quick Global Search & Shortcuts ---------- */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeModal(); closeQuickSearch(); }
+  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+    const qs = document.getElementById('quick-search');
+    if (qs) { e.preventDefault(); qs.focus(); }
+  }
+});
+
+function onQuickSearch() {
+  const box = document.getElementById('quick-results');
+  const q = (document.getElementById('quick-search')?.value || '').trim().toLowerCase();
+  if (!q || !DATA) { box.classList.remove('open'); return; }
+  const hits = (DATA.stocks || []).filter((s) => s.ticker.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)).slice(0, 7);
+  if (!hits.length) {
+    box.innerHTML = `<div class="qr-item" style="color:var(--muted);cursor:default;">No matches</div>`;
+  } else {
+    box.innerHTML = hits.map((s) => `
+      <div class="qr-item" onmousedown="openStock('${esc(s.ticker)}');document.getElementById('quick-search').value='';closeQuickSearch();">
+        <div><strong>${esc(s.ticker)}</strong> <span style="color:var(--muted);font-size:0.74rem;">${esc(s.name)}</span></div>
+        <span class="score-pill ${scoreClass(s.score)}">${s.score >= 0 ? '+' : ''}${s.score.toFixed(1)}</span>
+      </div>
+    `).join('');
+  }
+  box.classList.add('open');
+}
+
+function closeQuickSearch() {
+  document.getElementById('quick-results')?.classList.remove('open');
 }
 
 function populateSectorFilter() {
@@ -150,15 +186,18 @@ function renderOverview() {
   // KPIs
   const avgScore = stocks.length ? stocks.reduce((a, s) => a + s.score, 0) / stocks.length : 0;
   const bullish = stocks.filter((s) => s.score >= 2).length;
+  const neutral = stocks.filter((s) => s.score > -2 && s.score < 2).length;
+  const bearish = stocks.filter((s) => s.score <= -2).length;
   const bestPort = [...(DATA.portfolios || [])].sort((a, b) => (b.return_pct || 0) - (a.return_pct || 0))[0];
   const athexAvg = stocks.filter((s) => s.market === 'ATHEX');
   const athexScore = athexAvg.length ? athexAvg.reduce((a, s) => a + s.score, 0) / athexAvg.length : 0;
+  const pct = (n) => (stocks.length ? (n / stocks.length) * 100 : 0).toFixed(1);
 
   document.getElementById('kpi-row').innerHTML = `
-    <div class="card"><div class="kpi-label">${isEl ? 'Μέσο Sense Score' : 'Avg Sense Score'}</div><div class="kpi-val ${avgScore >= 0 ? 'up' : 'dn'}">${avgScore >= 0 ? '+' : ''}${avgScore.toFixed(2)}</div><div class="kpi-sub">${isEl ? 'Κλίμακα -10 έως +10' : 'Scale -10 to +10'}</div></div>
-    <div class="card"><div class="kpi-label">${isEl ? 'Ανοδικά Σήματα' : 'Upward Signals'}</div><div class="kpi-val">${bullish} / ${stocks.length}</div><div class="kpi-sub">${stocks.length ? Math.round((bullish / stocks.length) * 100) : 0}% ${isEl ? 'του συνόλου' : 'of universe'}</div></div>
+    <div class="card"><div class="kpi-label">${isEl ? 'Μέσο Sense Score' : 'Avg Sense Score'}</div><div class="kpi-val ${avgScore >= 0 ? 'up' : 'dn'}">${avgScore >= 0 ? '+' : ''}${avgScore.toFixed(2)}</div><div class="kpi-sub">${isEl ? 'Κλίμακα -10 έως +10 (screening)' : 'Scale -10 to +10 (screening)'}</div></div>
+    <div class="card"><div class="kpi-label">${isEl ? 'Κατανομή Σημάτων' : 'Signal Breadth'}</div><div class="kpi-val">${bullish} <span style="font-size:0.9rem;color:var(--muted);">/ ${neutral} / ${bearish}</span></div><div class="dist-bar"><div class="dist-seg" style="width:${pct(bullish)}%;background:var(--pos);"></div><div class="dist-seg" style="width:${pct(neutral)}%;background:var(--neu);"></div><div class="dist-seg" style="width:${pct(bearish)}%;background:var(--neg);"></div></div></div>
     <div class="card"><div class="kpi-label">${isEl ? 'ATHEX Μέσο Score' : 'ATHEX Avg Score'}</div><div class="kpi-val ${athexScore >= 0 ? 'up' : 'dn'}">${athexScore >= 0 ? '+' : ''}${athexScore.toFixed(2)}</div><div class="kpi-sub">${athexAvg.length} ${isEl ? 'ελληνικές μετοχές' : 'Greek equities'}</div></div>
-    <div class="card"><div class="kpi-label">${isEl ? 'Κορυφαίο Portfolio (1Y)' : 'Best Portfolio (1Y)'}</div><div class="kpi-val up">${bestPort ? fmtPct(bestPort.return_pct, 1) : '—'}</div><div class="kpi-sub">${bestPort ? esc(isEl ? bestPort.name_el : bestPort.name_en) : '—'}</div></div>
+    <div class="card"><div class="kpi-label">${isEl ? 'Κορυφαίο Portfolio (1Y*)' : 'Best Portfolio (1Y*)'}</div><div class="kpi-val up">${bestPort ? fmtPct(bestPort.return_pct, 1) : '—'}</div><div class="kpi-sub">${bestPort ? esc(isEl ? bestPort.name_el : bestPort.name_en) : '—'}</div></div>
   `;
 
   // Macro banner
@@ -301,8 +340,10 @@ function openStock(ticker) {
     </div>
 
     <div class="card" style="border-left:4px solid var(--primary-bright);margin-bottom:14px;">
-      <div class="sec-kicker">${isEl ? 'Σύνθεση Sense Engine' : 'Sense Engine Synthesis'}</div>
-      <p style="margin:6px 0 0;font-size:0.9rem;">${esc(isEl ? s.rationale_el : s.rationale_en)}</p>
+      <div class="sec-kicker">${isEl ? 'Σύνθεση Sense Engine (μόνο για screening)' : 'Sense Engine Synthesis (screening only)'}</div>
+      <div class="gauge-track"><div class="gauge-pin" style="left:${((Math.max(-10, Math.min(10, s.score)) + 10) / 20) * 100}%;"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--muted);margin-bottom:8px;"><span>-10</span><span>0</span><span>+10</span></div>
+      <p style="margin:0;font-size:0.9rem;">${esc(isEl ? s.rationale_el : s.rationale_en)}</p>
     </div>
 
     <div class="chart-box" style="height:210px;"><canvas id="modal-chart"></canvas></div>
@@ -548,11 +589,20 @@ function usePrompt(text) {
   sendChat();
 }
 
+function formatBotText(raw) {
+  return esc(raw)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/^\s*[-*]\s+(.+)$/gm, '• $1')
+    .replace(/\n/g, '<br/>');
+}
+
 function appendMsg(role, text) {
   const box = document.getElementById('chat-msgs');
   const div = document.createElement('div');
   div.className = `msg ${role}`;
-  div.textContent = text;
+  if (role === 'bot') div.innerHTML = formatBotText(text);
+  else div.textContent = text;
   box.appendChild(div);
   box.scrollTop = box.scrollHeight;
   return div;
@@ -625,7 +675,7 @@ ${buildCompactContext()}`;
     }
     const out = await resp.json();
     const reply = out.choices?.[0]?.message?.content || '(empty reply)';
-    thinking.textContent = reply;
+    thinking.innerHTML = formatBotText(reply);
     chatHistory.push({ role: 'assistant', content: reply });
   } catch (err) {
     thinking.textContent = `Error (${prov}): ${err.message}`;

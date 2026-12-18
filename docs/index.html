@@ -5,10 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>DarkAIs-Sense — Multi-Agent Market Intelligence &amp; SenseGPT</title>
 <meta name="description" content="Open-source multi-agent AI equity intelligence across US (S&amp;P 500), ATHEX (Greece), and Gold/ETFs. News, Fundamentals, Price Dynamics &amp; Macro agents + SenseGPT Copilot."/>
+<meta property="og:title" content="DarkAIs-Sense — Multi-Agent Market Intelligence &amp; SenseGPT"/>
+<meta property="og:description" content="4 specialized AI agents synthesize News, Fundamentals, Price Dynamics &amp; Macro regimes across US, ATHEX &amp; Gold/ETFs — €0/month open-source edition."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://karidasd.github.io/DarkAIs-Sense/"/>
+<meta property="og:image" content="https://karidasd.github.io/DarkAIs-Sense/sense-hero.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="DarkAIs-Sense — Multi-Agent Market Intelligence"/>
+<meta name="twitter:description" content="Open-source multi-agent AI screening across US, ATHEX &amp; Gold/ETFs + SenseGPT Copilot."/>
+<meta name="twitter:image" content="https://karidasd.github.io/DarkAIs-Sense/sense-hero.jpg"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='system-ui,sans-serif' font-weight='900' font-size='28'%3EDS%3C/text%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="styles.css"/>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body>
+
+<div class="seed-banner" id="seed-banner">
+  <div class="wrap seed-banner-inner">
+    <span>
+      ⚠️ <strong><span data-lang="en">Seed Preview Mode:</span><span data-lang="el">Λειτουργία Δείγματος (Seed Preview):</span></strong>
+      <span data-lang="en">You are currently viewing illustrative sample data. Run the GitHub Actions workflow to pull live Yahoo Finance prices, RSS headlines &amp; LLM analysis.</span>
+      <span data-lang="el">Βλέπεις ενδεικτικά/δοκιμαστικά δεδομένα. Τρέξε το GitHub Actions workflow για να φορτώσουν ζωντανές τιμές Yahoo Finance, ειδήσεις RSS &amp; ανάλυση LLM.</span>
+    </span>
+    <a href="https://github.com/karidasd/DarkAIs-Sense/actions" target="_blank" rel="noopener">
+      <span data-lang="en">Run Workflow →</span><span data-lang="el">Εκτέλεση Actions →</span>
+    </a>
+  </div>
+</div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -34,6 +60,10 @@
       </button>
     </div>
     <div class="nav-controls">
+      <div class="quick-search-wrap">
+        <input class="quick-search" id="quick-search" type="search" placeholder="Search ticker… (/)" oninput="onQuickSearch()" onblur="setTimeout(()=>closeQuickSearch(),180)"/>
+        <div class="quick-results" id="quick-results"></div>
+      </div>
       <button class="icon-btn" id="theme-btn" title="Toggle theme" onclick="toggleTheme()">☀️</button>
       <div class="lang-switch" role="group" aria-label="Language switch">
         <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
@@ -75,7 +105,9 @@
             <button class="btn btn-ghost" onclick="switchView('copilot')">
               ✨ <span data-lang="en">Ask SenseGPT Copilot</span><span data-lang="el">Ρώτησε το SenseGPT</span>
             </button>
-            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://github.com/karidasd/DarkAIs-Sense">GitHub ↗</a>
+            <a class="btn btn-ghost" href="#methodology">
+              <span data-lang="en">Methodology</span><span data-lang="el">Αξιοπιστία &amp; Όρια</span>
+            </a>
           </div>
           <div class="hero-meta" id="hero-meta">
             <span><strong>Updated:</strong> <span id="meta-updated">—</span></span>
@@ -84,25 +116,28 @@
           </div>
         </div>
 
-        <div class="pipeline-card">
-          <div class="pipeline-hdr">
-            <span>MULTI-AGENT PIPELINE</span>
-            <span id="pipe-regime-tag">Batch Automated</span>
+        <div class="hero-visual">
+          <img src="sense-hero.jpg" alt="DarkAIs-Sense multi-agent neural signal architecture" loading="eager"/>
+          <div class="hero-visual-overlay">
+            <span class="hero-visual-caption">DarkAIs-Sense • 4-Agent Engine</span>
+            <span class="mkt-tag" id="pipe-regime-tag" style="background:rgba(15,23,48,0.8);color:#e2e8f0;border:1px solid rgba(129,140,248,0.4);">Batch Automated</span>
           </div>
-          <div class="pipeline-grid">
-            <div class="agent-stack">
-              <div class="agent-node"><div class="agent-ic">📰</div><div><strong>News Agent</strong><small>Daily headlines &amp; sentiment</small></div></div>
-              <div class="agent-node"><div class="agent-ic">📑</div><div><strong>Fundamentals Agent</strong><small>Quarterly ratios &amp; filings</small></div></div>
-              <div class="agent-node"><div class="agent-ic">📈</div><div><strong>Price Dynamics</strong><small>Daily Sharpe, RSI, SMA</small></div></div>
-              <div class="agent-node"><div class="agent-ic">🌍</div><div><strong>Macro Agent</strong><small>VIX, DXY, US10Y, Fed/ECB</small></div></div>
-            </div>
-            <div class="pipe-arrows">⟶</div>
-            <div class="engine-box" id="featured-signal-box" style="cursor:pointer;">
-              <div class="tag">Sense Engine</div>
-              <h4 id="feat-ticker">—</h4>
-              <div class="alpha-score" id="feat-score">—</div>
-              <p id="feat-label">Composite Alpha Signal</p>
-              <p style="margin-top:8px;color:#818cf8;font-weight:700;">Click to inspect →</p>
+          <div class="pipeline-card">
+            <div class="pipeline-grid">
+              <div class="agent-stack">
+                <div class="agent-node"><div class="agent-ic">📰</div><div><strong>News Agent</strong><small>Daily headlines &amp; sentiment</small></div></div>
+                <div class="agent-node"><div class="agent-ic">📑</div><div><strong>Fundamentals Agent</strong><small>Quarterly ratios &amp; metrics</small></div></div>
+                <div class="agent-node"><div class="agent-ic">📈</div><div><strong>Price Dynamics</strong><small>Daily Sharpe, RSI, SMA</small></div></div>
+                <div class="agent-node"><div class="agent-ic">🌍</div><div><strong>Macro Agent</strong><small>VIX, DXY, US10Y, Fed/ECB</small></div></div>
+              </div>
+              <div class="pipe-arrows">⟶</div>
+              <div class="engine-box" id="featured-signal-box" style="cursor:pointer;">
+                <div class="tag">Top Sense Signal</div>
+                <h4 id="feat-ticker">—</h4>
+                <div class="alpha-score" id="feat-score">—</div>
+                <p id="feat-label">Composite Alpha Signal</p>
+                <p style="margin-top:8px;color:#818cf8;font-weight:700;">Click to inspect →</p>
+              </div>
             </div>
           </div>
         </div>
@@ -149,6 +184,59 @@
         <div id="bot-signals"></div>
       </div>
     </div>
+
+    <!-- Transparency & Methodology Table -->
+    <div class="sec-head" id="methodology" style="margin-top:36px;">
+      <div>
+        <div class="sec-kicker"><span data-lang="en">Transparency &amp; Methodology</span><span data-lang="el">Διαφάνεια &amp; Μεθοδολογία</span></div>
+        <h2 class="sec-title"><span data-lang="en">What You Can Trust — and What Is Screening Only</span><span data-lang="el">Τι μπορείς να εμπιστευτείς — και τι είναι μόνο για screening</span></h2>
+      </div>
+    </div>
+    <div class="table-wrap trust-table">
+      <table>
+        <thead>
+          <tr>
+            <th style="cursor:default;"><span data-lang="en">Component</span><span data-lang="el">Τι βλέπεις</span></th>
+            <th style="cursor:default;"><span data-lang="en">Reliability</span><span data-lang="el">Αξιοπιστία</span></th>
+            <th style="cursor:default;"><span data-lang="en">How it works &amp; limitations</span><span data-lang="el">Πώς υπολογίζεται &amp; περιορισμοί</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><span data-lang="en">Prices, Returns (1D–1Y), RSI, SMA, Volatility, Sharpe, Sortino, Max DD, Beta</span><span data-lang="el">Τιμές, Αποδόσεις (1D–1Y), RSI, SMA, Volatility, Sharpe, Sortino, Max DD, Beta</span></strong></td>
+            <td><span class="trust-badge bg-up"><span data-lang="en">✅ Reliable</span><span data-lang="el">✅ Ναι</span></span></td>
+            <td>
+              <span data-lang="en">Computed 100% deterministically in <strong>Python / NumPy / Pandas</strong> from real Yahoo Finance (<code>yfinance</code>) data — never invented by an LLM. <em>(~15 min delay; some <code>.AT</code> tickers may occasionally miss certain fundamentals.)</em></span>
+              <span data-lang="el">Υπολογίζονται 100% ντετερμινιστικά σε <strong>Python / NumPy / Pandas</strong> πάνω σε πραγματικές τιμές Yahoo Finance (<code>yfinance</code>) — <strong>όχι</strong> από LLM. <em>(~15' καθυστέρηση· σε λίγες <code>.AT</code> μετοχές καμιά φορά λείπουν fundamentals.)</em></span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><span data-lang="en">News &amp; Macro Benchmarks (VIX, DXY, US10Y, Gold, ATHEX)</span><span data-lang="el">Ειδήσεις &amp; Macro Δείκτες (VIX, DXY, US10Y, Gold, ATHEX)</span></strong></td>
+            <td><span class="trust-badge bg-up"><span data-lang="en">✅ Reliable</span><span data-lang="el">✅ Ναι</span></span></td>
+            <td>
+              <span data-lang="en">Real market series and public RSS feeds (Yahoo Finance, Federal Reserve, ECB, Reuters).</span>
+              <span data-lang="el">Πραγματικά δεδομένα αγοράς και επίσημα RSS feeds (Yahoo Finance, Federal Reserve, ECB, Reuters).</span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><span data-lang="en">Sense Score (-10 to +10)</span><span data-lang="el">Sense Score (-10 έως +10)</span></strong></td>
+            <td><span class="trust-badge bg-neu"><span data-lang="en">⚠️ Screening only</span><span data-lang="el">⚠️ Μόνο για screening</span></span></td>
+            <td>
+              <span data-lang="en"><strong>Without API key:</strong> simple transparent rule (momentum + P/E/growth + headline lexicon). <strong>With LLM key (Gemini/Groq):</strong> much smarter synthesis, reading headlines &amp; key ratios — <strong>not</strong> full 10-K filings or institutional Goldman Sachs reports.</span>
+              <span data-lang="el"><strong>Χωρίς API key:</strong> απλός διαφανής κανόνας (momentum + P/E/growth + λεξικό λέξεων). <strong>Με LLM key (Gemini/Groq):</strong> πολύ πιο έξυπνη σύνθεση, αλλά διαβάζει τίτλους &amp; βασικούς δείκτες — <strong>όχι</strong> ολόκληρα 10-K/εκθέσεις Goldman Sachs.</span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><span data-lang="en">Indicative Portfolios (1Y curve)</span><span data-lang="el">Indicative Portfolios (1Y καμπύλη)</span></strong></td>
+            <td><span class="trust-badge bg-neu"><span data-lang="en">⚠️ Not a forecast</span><span data-lang="el">⚠️ Όχι ως πρόβλεψη</span></span></td>
+            <td>
+              <span data-lang="en">In v1 these curves carry <strong>selection / look-ahead bias</strong>: they pick <em>today's</em> top-scoring assets and show how they performed over the <em>prior</em> 12 months (not a strict walk-forward out-of-sample backtest).</span>
+              <span data-lang="el">Στην v1 έχουν <strong>selection / look-ahead bias</strong>: παίρνουν τις <em>σημερινές</em> κορυφαίες μετοχές και δείχνουν πώς πήγαν τον <em>προηγούμενο</em> χρόνο (όχι αυστηρό walk-forward out-of-sample backtest).</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </main>
 
@@ -159,6 +247,14 @@
       <div>
         <div class="sec-kicker"><span data-lang="en">Multi-Factor Filter</span><span data-lang="el">Πολυπαραγοντικό Φίλτρο</span></div>
         <h2 class="sec-title"><span data-lang="en">AI Screener &amp; Rankings</span><span data-lang="el">AI Screener &amp; Κατάταξη</span></h2>
+      </div>
+    </div>
+    <div class="callout">
+      <span>⚠️</span>
+      <div>
+        <strong>Sense Score (-10 έως +10) — <span data-lang="en">Screening only:</span><span data-lang="el">Μόνο για screening:</span></strong>
+        <span data-lang="en">Without API key: transparent rule (momentum + P/E/growth + lexicon). With LLM key (Gemini/Groq): reads headlines &amp; key ratios — not full 10-K filings or Goldman Sachs reports.</span>
+        <span data-lang="el">Χωρίς API key: απλός διαφανής κανόνας (momentum + P/E/growth + λεξικό λέξεων). Με LLM key (Gemini/Groq): πολύ πιο έξυπνη σύνθεση, αλλά διαβάζει τίτλους &amp; βασικούς δείκτες — όχι ολόκληρα 10-K/εκθέσεις Goldman Sachs.</span>
       </div>
     </div>
     <div class="filters">
@@ -182,7 +278,7 @@
       </select>
     </div>
     <div class="table-wrap">
-      <table>
+      <table class="screener-tbl">
         <thead>
           <tr>
             <th onclick="sortScreener('ticker')">Asset</th>
@@ -211,7 +307,15 @@
     <div class="sec-head">
       <div>
         <div class="sec-kicker"><span data-lang="en">Quant Portfolio Layer</span><span data-lang="el">Ποσοτικά Χαρτοφυλάκια</span></div>
-        <h2 class="sec-title"><span data-lang="en">Indicative Backtested Portfolios (0.1% Tx Cost)</span><span data-lang="el">Ενδεικτικά Χαρτοφυλάκια (0,1% Κόστος)</span></h2>
+        <h2 class="sec-title"><span data-lang="en">Indicative Portfolios (0.1% Tx Cost)</span><span data-lang="el">Ενδεικτικά Χαρτοφυλάκια (0,1% Κόστος)</span></h2>
+      </div>
+    </div>
+    <div class="callout">
+      <span>⚠️</span>
+      <div>
+        <strong>Indicative Portfolios (1Y) — <span data-lang="en">Not a forecast:</span><span data-lang="el">Όχι ως πρόβλεψη:</span></strong>
+        <span data-lang="en">Illustrative 1Y curves with selection/look-ahead bias (built from today's top-scoring assets evaluated over the prior 12 months, not a walk-forward out-of-sample backtest).</span>
+        <span data-lang="el">Ενδεικτικές καμπύλες 1 έτους με selection/look-ahead bias (επιλέγουν τις σημερινές κορυφαίες μετοχές και δείχνουν την προηγούμενη χρονιά — όχι αυστηρό walk-forward out-of-sample backtest).</span>
       </div>
     </div>
     <div class="grid-3" id="port-cards"></div>
@@ -295,9 +399,7 @@
 
       <div class="card chat-box" style="padding:0;overflow:hidden;">
         <div class="chat-msgs" id="chat-msgs">
-          <div class="msg bot">Hi! I'm <strong>SenseGPT</strong>. I have full access to the latest DarkAIs-Sense snapshot (36 assets across US, ATHEX &amp; Gold, 4-agent scores, macro regime, indicative portfolios, and your custom Builder holdings).
-
-Add a free Gemini/Groq API key on the left (or select local Ollama) and ask me anything in English or Greek!</div>
+          <div class="msg bot">Hi! I'm <strong>SenseGPT</strong>. I have full access to the latest DarkAIs-Sense snapshot (36 assets across US, ATHEX &amp; Gold, 4-agent scores, macro regime, indicative portfolios, and your custom Builder holdings).<br/><br/>Add a free Gemini/Groq API key on the left (or select local Ollama) and ask me anything in English or Greek!</div>
         </div>
         <div class="chat-input-row">
           <input class="input" id="chat-input" placeholder="Ask about any stock, ATHEX vs US, macro, or your portfolio…" onkeydown="if(event.key==='Enter')sendChat()"/>

@@ -9,6 +9,19 @@
 [![Cost](https://img.shields.io/badge/Hosting-%E2%82%AC0%2Fmonth-10b981?style=flat-square)](https://karidasd.github.io/DarkAIs-Sense/)
 [![License](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](LICENSE)
 
+![DarkAIs-Sense](docs/sense-hero.jpg)
+
+---
+
+## Transparency & Reliability (Τι εμπιστεύεσαι & τι όχι)
+
+| Component | Reliability | Notes |
+|---|---|---|
+| **Prices, Returns (1D–1Y), RSI, SMA, Volatility, Sharpe, Sortino, Max DD, Beta** | ✅ Reliable | 100% deterministic Python/NumPy/Pandas on real Yahoo Finance (`yfinance`) data — not an LLM. (~15 min delay; some `.AT` tickers may occasionally miss fundamentals.) |
+| **News & Macro Benchmarks (VIX, DXY, US10Y, Gold, ATHEX)** | ✅ Reliable | Real market series & official RSS feeds (Yahoo Finance, Fed, ECB, Reuters). |
+| **Sense Score (`-10` to `+10`)** | ⚠️ Screening only | Without API key: simple transparent rule (momentum + P/E/growth + headline lexicon). With LLM key (Gemini/Groq): much smarter synthesis, reading headlines & key ratios — **not** full 10-K filings or Goldman Sachs reports. |
+| **Indicative Portfolios (1Y curve)** | ⚠️ Not a forecast | v1 uses *today's* top-scoring assets evaluated over the *prior* 12 months (selection/look-ahead bias — not a strict walk-forward out-of-sample backtest). |
+
 ---
 
 ## Architecture (Inspired by MarketSenseAI 2.0)

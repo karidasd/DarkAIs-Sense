@@ -1,0 +1,11 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-18",
+      "mode": "seed",
+      "regime": "Risk-On",
+      "assets": 36,
+      "provider": "none"
+    }
+  ]
+}

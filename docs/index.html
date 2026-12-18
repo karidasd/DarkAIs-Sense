@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>DarkAIs-Sense — Multi-Agent Market Intelligence &amp; SenseGPT</title>
+<meta name="description" content="Open-source multi-agent AI equity intelligence across US (S&amp;P 500), ATHEX (Greece), and Gold/ETFs. News, Fundamentals, Price Dynamics &amp; Macro agents + SenseGPT Copilot."/>
+<link rel="stylesheet" href="styles.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#" onclick="switchView('overview');return false;">
+      <div class="brand-mark">DS</div>
+      DarkAIs-<span>Sense</span>
+    </a>
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-view="overview" onclick="switchView('overview')">
+        <span data-lang="en">Overview</span><span data-lang="el">Επισκόπηση</span>
+      </button>
+      <button class="nav-tab" data-view="screener" onclick="switchView('screener')">
+        <span data-lang="en">AI Screener</span><span data-lang="el">AI Screener</span>
+      </button>
+      <button class="nav-tab" data-view="portfolios" onclick="switchView('portfolios')">
+        <span data-lang="en">Portfolios</span><span data-lang="el">Χαρτοφυλάκια</span>
+      </button>
+      <button class="nav-tab" data-view="builder" onclick="switchView('builder')">
+        <span data-lang="en">Builder</span><span data-lang="el">Builder</span>
+      </button>
+      <button class="nav-tab" data-view="copilot" onclick="switchView('copilot')">
+        ✨ SenseGPT
+      </button>
+    </div>
+    <div class="nav-controls">
+      <button class="icon-btn" id="theme-btn" title="Toggle theme" onclick="toggleTheme()">☀️</button>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-el" onclick="setLang('el')">ΕΛ</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="ticker-strip">
+  <div class="ticker-inner" id="ticker-strip">
+    <span class="tk-name">Loading market benchmarks…</span>
+  </div>
+</div>
+
+<!-- ==================== OVERVIEW ==================== -->
+<main id="view-overview" class="view active">
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span data-lang="en">Open-Source Multi-Agent Intelligence • SenseGPT Ready</span>
+            <span data-lang="el">Ανοιχτή Multi-Agent Νοημοσύνη • Με SenseGPT</span>
+          </div>
+          <h1>
+            <span data-lang="en">Predictive Investing with <span class="grad-text">Generative AI</span></span>
+            <span data-lang="el">Προβλεπτική Ανάλυση με <span class="grad-text">Generative AI</span></span>
+          </h1>
+          <p class="hero-sub">
+            <span data-lang="en">Four specialized AI agents synthesize News, Fundamentals, Price Dynamics, and Macro regimes into explainable <strong>-10 to +10</strong> Alpha Scores across <strong>US (S&amp;P 500)</strong>, <strong>ATHEX (Greece)</strong>, and <strong>Gold / ETFs</strong>.</span>
+            <span data-lang="el">Τέσσερις εξειδικευμένοι AI agents συνθέτουν Ειδήσεις, Θεμελιώδη, Δυναμική Τιμών και Μακροοικονομικό Καθεστώς σε εξηγήσιμα Alpha Scores <strong>-10 έως +10</strong> για <strong>US (S&amp;P 500)</strong>, <strong>ATHEX (Ελλάδα)</strong> και <strong>Χρυσό / ETFs</strong>.</span>
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="switchView('screener')">
+              <span data-lang="en">Open AI Screener →</span><span data-lang="el">Άνοιγμα AI Screener →</span>
+            </button>
+            <button class="btn btn-ghost" onclick="switchView('copilot')">
+              ✨ <span data-lang="en">Ask SenseGPT Copilot</span><span data-lang="el">Ρώτησε το SenseGPT</span>
+            </button>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://github.com/karidasd/DarkAIs-Sense">GitHub ↗</a>
+          </div>
+          <div class="hero-meta" id="hero-meta">
+            <span><strong>Updated:</strong> <span id="meta-updated">—</span></span>
+            <span><strong>Universe:</strong> <span id="meta-count">—</span> assets</span>
+            <span><strong>Engine:</strong> <span id="meta-engine">—</span></span>
+          </div>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="pipeline-hdr">
+            <span>MULTI-AGENT PIPELINE</span>
+            <span id="pipe-regime-tag">Batch Automated</span>
+          </div>
+          <div class="pipeline-grid">
+            <div class="agent-stack">
+              <div class="agent-node"><div class="agent-ic">📰</div><div><strong>News Agent</strong><small>Daily headlines &amp; sentiment</small></div></div>
+              <div class="agent-node"><div class="agent-ic">📑</div><div><strong>Fundamentals Agent</strong><small>Quarterly ratios &amp; filings</small></div></div>
+              <div class="agent-node"><div class="agent-ic">📈</div><div><strong>Price Dynamics</strong><small>Daily Sharpe, RSI, SMA</small></div></div>
+              <div class="agent-node"><div class="agent-ic">🌍</div><div><strong>Macro Agent</strong><small>VIX, DXY, US10Y, Fed/ECB</small></div></div>
+            </div>
+            <div class="pipe-arrows">⟶</div>
+            <div class="engine-box" id="featured-signal-box" style="cursor:pointer;">
+              <div class="tag">Sense Engine</div>
+              <h4 id="feat-ticker">—</h4>
+              <div class="alpha-score" id="feat-score">—</div>
+              <p id="feat-label">Composite Alpha Signal</p>
+              <p style="margin-top:8px;color:#818cf8;font-weight:700;">Click to inspect →</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Row -->
+    <div class="grid-4" id="kpi-row"></div>
+
+    <!-- Macro Pulse -->
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker"><span data-lang="en">Macro Agent</span><span data-lang="el">Μακροοικονομικός Agent</span></div>
+        <h2 class="sec-title"><span data-lang="en">Global Macro Pulse &amp; Regime</span><span data-lang="el">Παγκόσμιος Μακρο-Παλμός &amp; Καθεστώς</span></h2>
+      </div>
+    </div>
+    <div class="card macro-banner" id="macro-banner"></div>
+
+    <!-- Heatmap -->
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker"><span data-lang="en">Signal Heatmap</span><span data-lang="el">Χάρτης Σημάτων</span></div>
+        <h2 class="sec-title"><span data-lang="en">Universe Alpha Map (US • ATHEX • Gold)</span><span data-lang="el">Χάρτης Αγορών (US • ATHEX • Χρυσός)</span></h2>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost btn-sm hm-filter active" onclick="renderHeatmap('ALL', this)">All</button>
+        <button class="btn btn-ghost btn-sm hm-filter" onclick="renderHeatmap('US', this)">US</button>
+        <button class="btn btn-ghost btn-sm hm-filter" onclick="renderHeatmap('ATHEX', this)">ATHEX</button>
+        <button class="btn btn-ghost btn-sm hm-filter" onclick="renderHeatmap('GOLD_ETF', this)">Gold/ETFs</button>
+      </div>
+    </div>
+    <div class="heatmap" id="heatmap"></div>
+
+    <!-- Top / Bottom Signals -->
+    <div class="grid-2" style="margin-top:24px;">
+      <div class="card">
+        <div class="sec-kicker" style="color:var(--pos);"><span data-lang="en">Strongest Upward</span><span data-lang="el">Ισχυρότερες Ανοδικές</span></div>
+        <h3 style="margin:2px 0 10px;"><span data-lang="en">Top 5 Alpha Signals</span><span data-lang="el">Top 5 Σήματα Alpha</span></h3>
+        <div id="top-signals"></div>
+      </div>
+      <div class="card">
+        <div class="sec-kicker" style="color:var(--neg);"><span data-lang="en">Weakest / Cautious</span><span data-lang="el">Ασθενέστερες / Επιφυλακτικές</span></div>
+        <h3 style="margin:2px 0 10px;"><span data-lang="en">Bottom 5 Alpha Signals</span><span data-lang="el">Bottom 5 Σήματα Alpha</span></h3>
+        <div id="bot-signals"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== AI SCREENER ==================== -->
+<main id="view-screener" class="view">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker"><span data-lang="en">Multi-Factor Filter</span><span data-lang="el">Πολυπαραγοντικό Φίλτρο</span></div>
+        <h2 class="sec-title"><span data-lang="en">AI Screener &amp; Rankings</span><span data-lang="el">AI Screener &amp; Κατάταξη</span></h2>
+      </div>
+    </div>
+    <div class="filters">
+      <input class="input" id="f-search" type="search" placeholder="Search ticker or name…" oninput="renderScreener()"/>
+      <select class="select" id="f-market" onchange="renderScreener()">
+        <option value="ALL">All Markets</option>
+        <option value="US">US (S&amp;P 500)</option>
+        <option value="ATHEX">ATHEX (Greece)</option>
+        <option value="GOLD_ETF">Gold &amp; ETFs</option>
+      </select>
+      <select class="select" id="f-sector" onchange="renderScreener()">
+        <option value="ALL">All Sectors</option>
+      </select>
+      <select class="select" id="f-signal" onchange="renderScreener()">
+        <option value="ALL">All Signals</option>
+        <option value="Strong Upward">Strong Upward</option>
+        <option value="Upward">Upward</option>
+        <option value="Neutral">Neutral</option>
+        <option value="Downward">Downward</option>
+        <option value="Strong Downward">Strong Downward</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortScreener('ticker')">Asset</th>
+            <th>Market</th>
+            <th class="num" onclick="sortScreener('price')">Price</th>
+            <th class="num" onclick="sortScreener('ret_1d')">1D %</th>
+            <th class="num" onclick="sortScreener('ret_1m')">1M %</th>
+            <th class="num" onclick="sortScreener('score')">Sense Score</th>
+            <th>Signal</th>
+            <th class="num" onclick="sortScreener('news')">News</th>
+            <th class="num" onclick="sortScreener('fund')">Fund.</th>
+            <th class="num" onclick="sortScreener('price_s')">Price Ag.</th>
+            <th class="num" onclick="sortScreener('sharpe')">Sharpe</th>
+            <th class="num" onclick="sortScreener('pe')">P/E</th>
+          </tr>
+        </thead>
+        <tbody id="screener-body"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== INDICATIVE PORTFOLIOS ==================== -->
+<main id="view-portfolios" class="view">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker"><span data-lang="en">Quant Portfolio Layer</span><span data-lang="el">Ποσοτικά Χαρτοφυλάκια</span></div>
+        <h2 class="sec-title"><span data-lang="en">Indicative Backtested Portfolios (0.1% Tx Cost)</span><span data-lang="el">Ενδεικτικά Χαρτοφυλάκια (0,1% Κόστος)</span></h2>
+      </div>
+    </div>
+    <div class="grid-3" id="port-cards"></div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <h3 style="margin:0 0 10px;" id="port-chart-title">1Y Equity Curve (Indexed = 100) vs S&amp;P 500</h3>
+        <div class="chart-box"><canvas id="port-chart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;"><span data-lang="en">Target Holdings &amp; Weights</span><span data-lang="el">Στάθμιση Θέσεων</span></h3>
+        <div id="port-holdings"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== PORTFOLIO BUILDER ==================== -->
+<main id="view-builder" class="view">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker"><span data-lang="en">Custom Allocation</span><span data-lang="el">Προσαρμοσμένη Κατανομή</span></div>
+        <h2 class="sec-title"><span data-lang="en">Portfolio Builder &amp; CSV Import/Export</span><span data-lang="el">Portfolio Builder &amp; Εισαγωγή/Εξαγωγή CSV</span></h2>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost btn-sm" onclick="addBuilderRow()">+ Add Asset</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportBuilderCSV()">⬇ Export CSV</button>
+        <label class="btn btn-ghost btn-sm" style="margin:0;">⬆ Import CSV<input type="file" accept=".csv" style="display:none;" onchange="importBuilderCSV(event)"/></label>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 12px;"><span data-lang="en">Your Holdings</span><span data-lang="el">Οι Θέσεις σου</span></h3>
+        <div id="builder-rows"></div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;" id="builder-sum">Total weight: 100%</div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;"><span data-lang="en">Portfolio Sense Diagnostics</span><span data-lang="el">Διαγνωστικά Χαρτοφυλακίου</span></h3>
+        <div class="grid-2" id="builder-kpis"></div>
+        <div class="chart-box" style="height:220px;margin-top:14px;"><canvas id="builder-chart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== SENSEGPT COPILOT ==================== -->
+<main id="view-copilot" class="view">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker"><span data-lang="en">Agentic Copilot (BYOK)</span><span data-lang="el">Διαλογικός Copilot (BYOK)</span></div>
+        <h2 class="sec-title">✨ SenseGPT — <span data-lang="en">Chat with Your Market Intelligence</span><span data-lang="el">Συνομιλία με τα Δεδομένα Αγοράς</span></h2>
+      </div>
+    </div>
+    <div class="chat-layout">
+      <div class="card">
+        <h4 style="margin:0 0 6px;"><span data-lang="en">LLM Provider (Local Key)</span><span data-lang="el">Πάροχος LLM (Τοπικό Key)</span></h4>
+        <p style="font-size:0.75rem;color:var(--muted);margin:0 0 10px;">
+          <span data-lang="en">Your API key stays strictly in your browser (localStorage) — never sent to any DarkAIs server.</span>
+          <span data-lang="el">Το API key μένει αποκλειστικά στον browser σου (localStorage) — δεν αποστέλλεται σε κανέναν server.</span>
+        </p>
+        <label class="field-lbl">Provider</label>
+        <select class="select" style="width:100%;" id="llm-provider" onchange="onProviderChange()">
+          <option value="gemini">Google Gemini (Free tier)</option>
+          <option value="groq">Groq (Fast / Free tier)</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="openai">OpenAI</option>
+          <option value="ollama">Ollama (Local localhost:11434)</option>
+        </select>
+        <label class="field-lbl">Model</label>
+        <input class="input" style="width:100%;" id="llm-model" value="gemini-2.0-flash"/>
+        <label class="field-lbl">API Key</label>
+        <input class="input" style="width:100%;" id="llm-key" type="password" placeholder="Paste key (blank for Ollama)" onchange="saveLLMSettings()"/>
+
+        <label class="field-lbl" style="margin-top:16px;">Quick Prompts</label>
+        <button class="prompt-chip" onclick="usePrompt('Compare the top 3 ATHEX stocks vs the top 3 US stocks by Sense Score and Sharpe ratio.')">📊 Top 3 ATHEX vs Top 3 US</button>
+        <button class="prompt-chip" onclick="usePrompt('Summarize today\'s macro regime and how Gold (GC=F) fits as a hedge right now.')">🌍 Macro regime &amp; Gold hedge</button>
+        <button class="prompt-chip" onclick="usePrompt('Which 3 stocks in the universe look weakest or riskiest right now and why?')">⚠️ Weakest / riskiest assets</button>
+        <button class="prompt-chip" onclick="usePrompt('Αξιολόγησε το custom portfolio μου από το Builder και πρότεινε βελτιώσεις διαφοροποίησης στα Ελληνικά.')">🇬🇷 Έλεγχος του portfolio μου</button>
+      </div>
+
+      <div class="card chat-box" style="padding:0;overflow:hidden;">
+        <div class="chat-msgs" id="chat-msgs">
+          <div class="msg bot">Hi! I'm <strong>SenseGPT</strong>. I have full access to the latest DarkAIs-Sense snapshot (36 assets across US, ATHEX &amp; Gold, 4-agent scores, macro regime, indicative portfolios, and your custom Builder holdings).
+
+Add a free Gemini/Groq API key on the left (or select local Ollama) and ask me anything in English or Greek!</div>
+        </div>
+        <div class="chat-input-row">
+          <input class="input" id="chat-input" placeholder="Ask about any stock, ATHEX vs US, macro, or your portfolio…" onkeydown="if(event.key==='Enter')sendChat()"/>
+          <button class="btn btn-primary btn-sm" id="chat-send" onclick="sendChat()">Send →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== STOCK DETAIL MODAL ==================== -->
+<div class="modal-backdrop" id="stock-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>© 2026 <strong style="color:var(--ink);">Dimitris Karydas (DarkAIs)</strong> — DarkAIs-Sense · <em>Educational &amp; research purposes only — not investment advice.</em></div>
+    <div>
+      <a href="https://karidasd.github.io/" target="_blank" rel="noopener">Portfolio</a> ·
+      <a href="https://github.com/karidasd/DarkAIs-Sense" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://karidasd.github.io/ai-in-practice-book/" target="_blank" rel="noopener">AI Book</a> ·
+      <a href="https://karidasd.github.io/algo-trading-in-practice-book/" target="_blank" rel="noopener">Algo Book</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

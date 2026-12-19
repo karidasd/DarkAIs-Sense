@@ -13,6 +13,13 @@
       "regime": "Risk-Off",
       "assets": 34,
       "provider": "none"
+    },
+    {
+      "date": "2026-12-19",
+      "mode": "daily",
+      "regime": "Risk-Off",
+      "assets": 34,
+      "provider": "none"
     }
   ]
 }

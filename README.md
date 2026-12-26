@@ -8,6 +8,9 @@
 [![Languages](https://img.shields.io/badge/UI-EN%20%26%20%CE%95%CE%9B-38bdf8?style=flat-square)](https://karidasd.github.io/DarkAIs-Sense/)
 [![Cost](https://img.shields.io/badge/Hosting-%E2%82%AC0%2Fmonth-10b981?style=flat-square)](https://karidasd.github.io/DarkAIs-Sense/)
 [![License](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](LICENSE)
+[![YouTube](https://img.shields.io/badge/YouTube-DarkAIs_Labs-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@DarkAIsLabs)
+[![X](https://img.shields.io/badge/X-@darkaislabs-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/darkaislabs)
+[![Instagram](https://img.shields.io/badge/Instagram-@darkaislabs-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/darkaislabs/)
 
 ![DarkAIs-Sense](docs/sense-hero.jpg)
 

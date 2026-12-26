@@ -2,5 +2,18 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
-.env
 .DS_Store
+
+# Secrets & Credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+*credentials*.json
+*client_secret*.json
+*service-account*.json
+token*.json

@@ -62,6 +62,13 @@
       "regime": "Risk-On",
       "assets": 34,
       "provider": "none"
+    },
+    {
+      "date": "2026-12-27",
+      "mode": "weekly",
+      "regime": "Risk-On",
+      "assets": 34,
+      "provider": "none"
     }
   ]
 }
